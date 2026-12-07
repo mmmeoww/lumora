@@ -22,8 +22,11 @@
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
       m[i].l = 1 * new Date();
       k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
-    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-    window.ym(Number(metrikaId), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+    })(window, document, 'script', `https://mc.yandex.ru/metrika/tag.js?id=${encodeURIComponent(metrikaId)}`, 'ym');
+    window.ym(Number(metrikaId), 'init', {
+      ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer',
+      referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true,
+    });
     const view = document.body.dataset.goalView;
     if (view) goal(view);
   }

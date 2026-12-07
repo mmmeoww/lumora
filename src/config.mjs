@@ -12,8 +12,8 @@ export const config = {
   contactEmail: env.CONTACT_EMAIL || '',
   // URL приёмника форм (например, Formspree). Пусто = заявки не отправляются.
   formEndpoint: env.FORM_ENDPOINT || '',
-  // Номер счётчика Яндекс Метрики. Пусто = аналитика и баннер cookies отключены.
-  metrikaId: env.METRIKA_ID || '',
+  // Номер счётчика можно переопределить при сборке.
+  metrikaId: env.METRIKA_ID || '114923991',
   // Содержимое meta-тега yandex-verification из Яндекс Вебмастера.
   yandexVerification: env.YANDEX_VERIFICATION || '',
   // Официальные соцсети: [{ label, url }]. Пока пусто — блок не выводится.
