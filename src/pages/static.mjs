@@ -77,7 +77,7 @@ pages.push({
   crumbs: [['Главная', ''], ['Создать приключение']],
   render: (root) => `<section class="section section--page"><div class="container container--form">
 <header class="page-head"><h1>Создать приключение</h1><p class="lead">Расскажите историю и выберите настроение. Мы свяжемся с вами, уточним детали и согласуем концепт. Оплата на этом шаге не требуется.</p></header>
-<form class="form" ${formAttrs('adventure')}>
+<form class="form ym-hide-content ym-disable-keys ym-disable-submit" ${formAttrs('adventure')}>
 ${honeypot}
 <div class="form__row">
 ${field({ id: 'name', label: 'Имя', required: true, extra: ' autocomplete="name" maxlength="80"' })}
@@ -132,7 +132,7 @@ pages.push({
   render: (root) => `<section class="section section--page"><div class="container container--form">
 <header class="page-head"><h1>Контакты</h1><p class="lead">Задайте вопрос о проекте, заказе или сотрудничестве.</p></header>
 <div class="contact-grid">
-<form class="form" ${formAttrs('contact')}>
+<form class="form ym-hide-content ym-disable-keys ym-disable-submit" ${formAttrs('contact')}>
 ${honeypot}
 ${field({ id: 'c-name', name: 'name', label: 'Имя', required: true, extra: ' autocomplete="name" maxlength="80"' })}
 ${field({ id: 'c-email', name: 'email', label: 'Email', type: 'email', required: true, extra: ' autocomplete="email" maxlength="120"' })}
@@ -160,7 +160,7 @@ pages.push(
 <h2>1. Какие данные мы собираем</h2><p>Через формы сайта мы получаем имя, адрес электронной почты, текст вашей истории и пожелания. Эти данные вы указываете добровольно.</p>
 <h2>2. Для чего используются данные</h2><p>Для связи с вами, подготовки концепта и приключения, ответа на обращения. Данные не используются для рекламы третьих лиц.</p>
 <h2>3. Хранение и передача</h2><p>Данные хранятся столько, сколько необходимо для выполнения заявки. Они не передаются третьим лицам, кроме сервисов, обеспечивающих приём заявок и отправку писем. Перечень сервисов уточняется владельцем проекта.</p>
-<h2>4. Аналитика</h2><p>При согласии на cookies используется Яндекс Метрика. В аналитику не передаются тексты историй и персональные данные из форм.</p>
+<h2>4. Аналитика</h2><p>При согласии на cookies используются Яндекс Метрика и Вебвизор для анализа посещений и действий на сайте. Содержимое форм скрыто от записи Вебвизора.</p>
 <h2>5. Ваши права</h2><p>Вы можете запросить доступ к своим данным, их исправление или удаление, написав через страницу «Контакты».</p>`),
   legal('terms/', 'Пользовательское соглашение — LUMORA', 'Условия использования сайта LUMORA и подачи заявок на персональные приключения.', `
 <h2>1. Общие положения</h2><p>Используя сайт, вы соглашаетесь с настоящими условиями. Сайт носит информационный характер и принимает заявки на создание персональных приключений.</p>
