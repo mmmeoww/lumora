@@ -1,0 +1,43 @@
+name: LUMORA Analytics QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      stop_at:
+        description: 'Остановка с часовым поясом, например 2026-12-14T04:00:00+03:00 (максимум 5 ч 45 мин)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumora-analytics-qa
+  cancel-in-progress: false
+
+jobs:
+  visits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      STOP_AT: ${{ inputs.stop_at }}
+      METRIKA_ID: ${{ vars.METRIKA_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check stop time
+        run: |
+          QA_STARTED_MS="$(date +%s%3N)"
+          export QA_STARTED_MS
+          echo "QA_STARTED_MS=$QA_STARTED_MS" >> "$GITHUB_ENV"
+          node scripts/analytics-qa.mjs --check-stop
+      - name: Install Chromium
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.61.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Run isolated visits
+        run: node scripts/analytics-qa.mjs
